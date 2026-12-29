@@ -1,0 +1,123 @@
+.trainers {
+    background-color: #eaf0f7;
+    min-height: 350px;
+    padding: 80px 8%;
+    text-align: center;
+}
+
+.trainers h2 {
+    color: #142b49;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.trainers > p {
+    color: #555;
+    font-size: 17px;
+}
+
+/* Search */
+
+.search-input {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    padding: 14px 20px;
+    margin: 30px auto 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+}
+
+.search-input:focus {
+    border-color: #142b49;
+    box-shadow: 0 0 5px rgba(20, 43, 73, 0.3);
+}
+
+/* Trainers Cards */
+
+.trainers-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 40px auto 0;
+}
+
+.trainer-card {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-top: 4px solid #142b49;
+    border-radius: 10px;
+    padding: 25px;
+    text-align: left;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+}
+
+.trainer-card:hover {
+    transform: translateY(-5px);
+    border-top-color: #e4b65c;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.trainer-card h3 {
+    color: #142b49;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.trainer-card p {
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.trainer-status {
+    display: inline-block;
+    background-color: #d4edda;
+    color: #155724;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.empty-message {
+    grid-column: 1 / -1;
+    padding: 25px;
+    color: #555;
+}
+
+/* Tablet */
+
+@media (max-width: 992px) {
+
+    .trainers-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+    .trainers {
+        padding: 50px 15px;
+    }
+
+    .trainers h2 {
+        font-size: 26px;
+    }
+
+    .trainers-container {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .trainer-card {
+        padding: 20px;
+    }
+}

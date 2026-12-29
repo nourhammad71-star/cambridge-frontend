@@ -1,1 +1,78 @@
-/* You can add global styles to this file, and also import other style files */
+/* General Styles */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f6fa;
+    color: #333;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* Responsive Images */
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Form Elements */
+
+input,
+button {
+    font-family: inherit;
+}
+
+/* Accessibility */
+
+a:focus-visible {
+    outline: 3px solid #e4b65c;
+    outline-offset: 4px;
+}
+
+/* Shared Components */
+
+app-navbar {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+app-home,
+app-training-centers,
+app-trainers,
+app-not-found,
+app-footer {
+    display: block;
+    min-width: 0;
+}
+
+/* Mobile Design */
+
+@media (max-width: 768px) {
+
+    html {
+        scroll-padding-top: 20px;
+    }
+
+    app-navbar {
+        position: static;
+    }
+
+    body {
+        font-size: 14px;
+    }
+
+}

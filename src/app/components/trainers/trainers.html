@@ -1,0 +1,70 @@
+<section id="trainers" class="trainers">
+
+    <h2>Our Trainers</h2>
+
+    <p>Discover our accredited professional trainers.</p>
+
+    <input
+        type="search"
+        class="search-input"
+        placeholder="Search trainers by name..."
+        aria-label="Search trainers by name"
+        #searchInput
+        (input)="searchText = searchInput.value"
+    >
+
+    <div class="trainers-container">
+
+        @if (filteredTrainers.length > 0) {
+
+            @for (trainer of filteredTrainers; track trainer.id) {
+
+                <article class="trainer-card">
+
+                    <h3>{{ trainer.name }}</h3>
+
+                    <p>
+                        <strong>Specialization:</strong>
+                        {{ trainer.specialization }}
+                    </p>
+
+                    <p>
+                        <strong>Training Center:</strong>
+                        {{ getCenterName(trainer.trainingCenterId) }}
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+
+                        <span class="trainer-status">
+                            Accredited
+                            ({{ trainer.accreditationStatus }})
+                        </span>
+                    </p>
+
+                    <p>
+                        <strong>Accreditation Date:</strong>
+                        {{ trainer.accreditationDate }}
+                    </p>
+
+                </article>
+
+            }
+
+        } @else {
+
+            <p class="empty-message">
+
+                @if (searchText.trim()) {
+                    No trainers found.
+                } @else {
+                    No accredited trainers are available.
+                }
+
+            </p>
+
+        }
+
+    </div>
+
+</section>

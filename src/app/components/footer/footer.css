@@ -1,0 +1,21 @@
+.footer {
+    background-color: #142b49;
+    color: white;
+    padding: 25px 15px;
+    text-align: center;
+    font-size: 15px;
+}
+
+.footer p {
+    margin: 0;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+    .footer {
+        font-size: 14px;
+    }
+
+}
