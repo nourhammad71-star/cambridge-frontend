@@ -34,7 +34,7 @@ jobs:
       - name: Build Angular
         run: npm run build -- --base-href /cambridge-frontend/
 
-      -       - name: Prepare Angular routes
+      -             - name: Prepare Angular routes
         id: prepare
         run: |
           INDEX=$(find dist -path '*/browser/index.html' -print -quit)
