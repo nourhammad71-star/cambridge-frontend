@@ -1,6 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+
 import { TrainingCenter } from '../../models/training-center.model';
-import { trainingCenters } from '../../data/training-centers.data';
+
+import { TrainingCenterService } from '../../services/training-center.service';
 
 @Component({
   selector: 'app-training-centers',
@@ -11,20 +13,17 @@ import { trainingCenters } from '../../data/training-centers.data';
 })
 export class TrainingCenters {
 
-  centers: TrainingCenter[] = trainingCenters;
+  private centerService = inject(TrainingCenterService);
 
   searchText: string = '';
 
   get filteredCenters(): TrainingCenter[] {
 
-    return this.centers.filter(center =>
-
-      center.accreditationStatus === 'Active' &&
-
-      center.name.toLowerCase().includes(
-        this.searchText.trim().toLowerCase()
-      )
-
+    return this.centerService.getPublicCenters().filter(
+      center =>
+        center.name.toLowerCase().includes(
+          this.searchText.trim().toLowerCase()
+        )
     );
 
   }

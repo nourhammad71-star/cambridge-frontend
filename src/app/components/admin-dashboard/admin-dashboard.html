@@ -1,0 +1,141 @@
+<div class="admin-layout">
+
+    <app-admin-nav></app-admin-nav>
+
+    <section class="dashboard-content">
+
+        <h1>Admin Dashboard</h1>
+
+        <p class="welcome-text">
+            Welcome to the Cambridge Administration Portal.
+        </p>
+
+        <!-- Training Centers Statistics -->
+
+        <h2 class="section-title">
+            Training Centers Overview
+        </h2>
+
+        <div class="statistics-grid">
+
+            <article class="stat-card total">
+
+                <h3>Total Training Centers</h3>
+
+                <span class="stat-number">
+                    {{ totalCenters() }}
+                </span>
+
+            </article>
+
+            <article class="stat-card active">
+
+                <h3>Active Training Centers</h3>
+
+                <span class="stat-number">
+                    {{ activeCenters() }}
+                </span>
+
+            </article>
+
+            <article class="stat-card inactive">
+
+                <h3>Inactive Training Centers</h3>
+
+                <span class="stat-number">
+                    {{ inactiveCenters() }}
+                </span>
+
+            </article>
+
+        </div>
+
+        <!-- Trainers Statistics -->
+
+        <h2 class="section-title">
+            Trainers Overview
+        </h2>
+
+        <div class="statistics-grid">
+
+            <article class="stat-card total">
+
+                <h3>Total Trainers</h3>
+
+                <span class="stat-number">
+                    {{ totalTrainers() }}
+                </span>
+
+            </article>
+
+            <article class="stat-card active">
+
+                <h3>Active Trainers</h3>
+
+                <span class="stat-number">
+                    {{ activeTrainers() }}
+                </span>
+
+            </article>
+
+            <article class="stat-card inactive">
+
+                <h3>Inactive Trainers</h3>
+
+                <span class="stat-number">
+                    {{ inactiveTrainers() }}
+                </span>
+
+            </article>
+
+        </div>
+
+        <!-- Management Links -->
+
+        <h2 class="section-title">Quick Actions</h2>
+
+        <div class="dashboard-cards">
+
+            <article class="dashboard-card">
+
+                <h2>Manage Training Centers</h2>
+
+                <p>
+                    View and manage training center records
+                    and accreditation information.
+                </p>
+
+                <a routerLink="/admin/centers" class="btn">
+                    Manage Centers
+                </a>
+
+            </article>
+
+            <article class="dashboard-card">
+
+                <h2>Manage Trainers</h2>
+
+                <p>
+                    View and manage trainer records
+                    and accreditation information.
+                </p>
+
+                <a routerLink="/admin/trainers" class="btn">
+                    Manage Trainers
+                </a>
+
+            </article>
+
+        </div>
+
+        <div class="back-website">
+
+            <a routerLink="/" class="btn">
+                Back to Public Website
+            </a>
+
+        </div>
+
+    </section>
+
+</div>

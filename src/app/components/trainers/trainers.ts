@@ -1,7 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+
 import { Trainer } from '../../models/trainer.model';
-import { trainers } from '../../data/trainers.data';
-import { trainingCenters } from '../../data/training-centers.data';
+
+import { TrainerService } from '../../services/trainer.service';
+
+import { TrainingCenterService } from '../../services/training-center.service';
 
 @Component({
   selector: 'app-trainers',
@@ -12,14 +15,16 @@ import { trainingCenters } from '../../data/training-centers.data';
 })
 export class Trainers {
 
-  trainers: Trainer[] = trainers;
+  private trainerService = inject(TrainerService);
+
+  private centerService = inject(TrainingCenterService);
 
   searchText: string = '';
 
   getCenterName(trainingCenterId: number): string {
 
-    const center = trainingCenters.find(
-      center => center.id === trainingCenterId
+    const center = this.centerService.getCenterById(
+      trainingCenterId
     );
 
     return center ? center.name : 'Unknown Center';
@@ -28,21 +33,12 @@ export class Trainers {
 
   get filteredTrainers(): Trainer[] {
 
-    return this.trainers.filter(trainer => {
-
-      const center = trainingCenters.find(
-        center => center.id === trainer.trainingCenterId
-      );
-
-      return trainer.accreditationStatus === 'Active' &&
-
-        center?.accreditationStatus === 'Active' &&
-
+    return this.trainerService.getPublicTrainers().filter(
+      trainer =>
         trainer.name.toLowerCase().includes(
           this.searchText.trim().toLowerCase()
-        );
-
-    });
+        )
+    );
 
   }
 

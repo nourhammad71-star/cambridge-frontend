@@ -1,0 +1,302 @@
+<div class="admin-layout">
+
+    <app-admin-nav></app-admin-nav>
+
+    <section class="manage-content">
+
+        <div class="page-header">
+
+            <div>
+                <h1>Manage Training Centers</h1>
+
+                <p class="page-description">
+                    Manage training center records and accreditation.
+                </p>
+            </div>
+
+            <button
+                type="button"
+                class="btn primary-btn"
+                (click)="startAdd()">
+                + Add Training Center
+            </button>
+
+        </div>
+
+        @if (message) {
+
+            <div class="feedback-message" role="status">
+                {{ message }}
+            </div>
+
+        }
+
+        <!-- Add and Edit Form -->
+
+        @if (showForm) {
+
+            <div class="form-card">
+
+                <h2>
+                    {{ editingId === null
+                        ? 'Add Training Center'
+                        : 'Edit Training Center' }}
+                </h2>
+
+                <form
+                    [formGroup]="centerForm"
+                    (ngSubmit)="saveCenter()">
+
+                    <div class="form-grid">
+
+                        <!-- Name -->
+
+                        <div class="form-group">
+
+                            <label for="center-name">
+                                Center Name
+                            </label>
+
+                            <input
+                                id="center-name"
+                                type="text"
+                                formControlName="name">
+
+                            @if (
+                                centerForm.controls.name.touched &&
+                                centerForm.controls.name.invalid
+                            ) {
+                                <small class="error">
+                                    Center name is required.
+                                </small>
+                            }
+
+                        </div>
+
+                        <!-- Location -->
+
+                        <div class="form-group">
+
+                            <label for="center-location">
+                                Location
+                            </label>
+
+                            <input
+                                id="center-location"
+                                type="text"
+                                formControlName="location">
+
+                            @if (
+                                centerForm.controls.location.touched &&
+                                centerForm.controls.location.invalid
+                            ) {
+                                <small class="error">
+                                    Location is required.
+                                </small>
+                            }
+
+                        </div>
+
+                        <!-- Description -->
+
+                        <div class="form-group full-width">
+
+                            <label for="center-description">
+                                Description
+                            </label>
+
+                            <textarea
+                                id="center-description"
+                                rows="4"
+                                formControlName="description">
+                            </textarea>
+
+                            @if (
+                                centerForm.controls.description.touched &&
+                                centerForm.controls.description.invalid
+                            ) {
+                                <small class="error">
+                                    Description is required.
+                                </small>
+                            }
+
+                        </div>
+
+                        <!-- Status -->
+
+                        <div class="form-group">
+
+                            <label for="center-status">
+                                Accreditation Status
+                            </label>
+
+                            <select
+                                id="center-status"
+                                formControlName="accreditationStatus">
+
+                                <option value="Active">
+                                    Active
+                                </option>
+
+                                <option value="Inactive">
+                                    Inactive
+                                </option>
+
+                            </select>
+
+                            @if (
+                                centerForm.controls.accreditationStatus.touched &&
+                                centerForm.controls.accreditationStatus.invalid
+                            ) {
+                                <small class="error">
+                                    Select a valid status.
+                                </small>
+                            }
+
+                        </div>
+
+                        <!-- Date -->
+
+                        <div class="form-group">
+
+                            <label for="center-date">
+                                Accreditation Date
+                            </label>
+
+                            <input
+                                id="center-date"
+                                type="date"
+                                formControlName="accreditationDate">
+
+                            @if (
+                                centerForm.controls.accreditationDate.touched &&
+                                centerForm.controls.accreditationDate.invalid
+                            ) {
+                                <small class="error">
+                                    Accreditation date is required.
+                                </small>
+                            }
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button
+                            type="submit"
+                            class="btn primary-btn">
+                            Save Center
+                        </button>
+
+                        <button
+                            type="button"
+                            class="btn cancel-btn"
+                            (click)="closeForm()">
+                            Cancel
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        }
+
+        <!-- Training Centers Table -->
+
+        <div class="table-card">
+
+            <h2>Training Centers</h2>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Location</th>
+                            <th>Status</th>
+                            <th>Accreditation Date</th>
+                            <th>Actions</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        @for (center of centers; track center.id) {
+
+                            <tr>
+
+                                <td>{{ center.id }}</td>
+
+                                <td>{{ center.name }}</td>
+
+                                <td>{{ center.location }}</td>
+
+                                <td>
+                                    <span
+                                        class="status"
+                                        [class.active]="center.accreditationStatus === 'Active'"
+                                        [class.inactive]="center.accreditationStatus === 'Inactive'">
+
+                                        {{ center.accreditationStatus }}
+
+                                    </span>
+                                </td>
+
+                                <td>
+                                    {{ center.accreditationDate }}
+                                </td>
+
+                                <td>
+
+                                    <div class="table-actions">
+
+                                        <button
+                                            type="button"
+                                            class="btn edit-btn"
+                                            (click)="editCenter(center)">
+                                            Edit
+                                        </button>
+
+                                        <button
+                                            type="button"
+                                            class="btn withdraw-btn"
+                                            [disabled]="center.accreditationStatus === 'Inactive'"
+                                            (click)="withdrawCenter(center)">
+                                            Withdraw
+                                        </button>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        } @empty {
+
+                            <tr>
+                                <td colspan="6">
+                                    No training centers available.
+                                </td>
+                            </tr>
+
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
