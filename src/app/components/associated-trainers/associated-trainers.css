@@ -1,0 +1,71 @@
+.center-layout {
+    display: flex;
+    min-height: 80vh;
+    background-color: #f5f6fa;
+}
+
+.manage-content {
+    flex: 1;
+    min-width: 0;
+    padding: 40px;
+}
+
+.manage-content h1 {
+    color: #142b49;
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.page-description {
+    color: #555;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.management-card {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-top: 4px solid #142b49;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.management-card h2 {
+    color: #142b49;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.management-card p {
+    color: #555;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+    .center-layout {
+        flex-direction: column;
+    }
+
+    .manage-content {
+        padding: 25px 15px;
+    }
+
+    .manage-content h1 {
+        font-size: 28px;
+    }
+
+    .management-card {
+        padding: 20px;
+    }
+
+    .management-card h2 {
+        font-size: 21px;
+    }
+
+}

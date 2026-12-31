@@ -1,0 +1,265 @@
+/* Main Layout */
+
+.center-layout {
+    display: flex;
+    min-height: 80vh;
+    background-color: #f5f6fa;
+}
+
+.dashboard-content {
+    flex: 1;
+    min-width: 0;
+    padding: 40px;
+}
+
+.dashboard-content h1 {
+    color: #142b49;
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.welcome-text {
+    color: #555;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+/* Dashboard Cards */
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.dashboard-card {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-top: 4px solid #142b49;
+    border-radius: 10px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    border-top-color: #e4b65c;
+}
+
+.dashboard-card h2 {
+    color: #142b49;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.dashboard-card p {
+    color: #555;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+/* Buttons */
+
+.btn {
+    display: inline-block;
+    background-color: #142b49;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-top: auto;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background-color: #e4b65c;
+    color: #142b49;
+}
+
+/* Tablet */
+
+@media (max-width: 1100px) {
+
+    .dashboard-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+    .center-layout {
+        flex-direction: column;
+    }
+
+    .dashboard-content {
+        padding: 25px 15px;
+    }
+
+    .dashboard-content h1 {
+        font-size: 28px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+/* Center Information */
+
+.center-info-card {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-top: 4px solid #142b49;
+    border-radius: 10px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.center-info-card h2 {
+    font-size: 26px;
+    color: #142b49;
+    margin-bottom: 25px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.info-grid strong {
+    color: #142b49;
+    font-size: 15px;
+}
+
+.info-grid p {
+    color: #555;
+    margin-top: 8px;
+    line-height: 1.8;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+/* Accreditation Status */
+
+.status {
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.status.active {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.status.inactive {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+/* Statistics */
+
+.section-title {
+    color: #142b49;
+    font-size: 24px;
+    margin: 30px 0 20px;
+}
+
+.statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-top: 4px solid #e4b65c;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.stat-card h3 {
+    color: #555;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.stat-number {
+    display: block;
+    font-size: 40px;
+    color: #142b49;
+    font-weight: bold;
+}
+
+.stat-card small {
+    font-size: 12px;
+    color: #777;
+}
+
+/* Empty State */
+
+.empty-state {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 70px 20px;
+    text-align: center;
+}
+
+.empty-state h2 {
+    color: #142b49;
+    margin-bottom: 15px;
+}
+
+.empty-state p {
+    color: #555;
+    font-size: 16px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 1100px) {
+
+    .statistics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .info-grid,
+    .statistics-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .center-info-card {
+        padding: 20px;
+    }
+
+    .center-info-card h2 {
+        font-size: 22px;
+    }
+
+    .section-title {
+        font-size: 21px;
+    }
+
+}

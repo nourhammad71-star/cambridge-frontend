@@ -1,0 +1,329 @@
+<div class="center-layout">
+
+    <app-center-nav></app-center-nav>
+
+    <section class="manage-content">
+
+        <h1>Manage Students</h1>
+
+        @if (selectedCenter(); as center) {
+
+            <!-- Page Header -->
+
+            <div class="page-header">
+
+                <p class="page-description">
+
+                    Training Center: {{ center.name }}
+
+                </p>
+
+                <button
+                    type="button"
+                    class="btn primary-btn"
+                    (click)="startAdd()">
+
+                    + Add Student
+
+                </button>
+
+            </div>
+
+            <!-- Feedback Message -->
+
+            @if (message) {
+
+                <div class="feedback-message" role="status">
+
+                    {{ message }}
+
+                </div>
+
+            }
+
+            <!-- Student Form -->
+
+            @if (showForm) {
+
+                <div class="form-card">
+
+                    <h2>
+
+                        {{ editingId === null
+                            ? 'Add Student'
+                            : 'Edit Student' }}
+
+                    </h2>
+
+                    <form
+                        [formGroup]="studentForm"
+                        (ngSubmit)="saveStudent()">
+
+                        <div class="form-grid">
+
+                            <!-- Full Name -->
+
+                            <div class="form-group">
+
+                                <label for="student-name">
+                                    Full Name
+                                </label>
+
+                                <input
+                                    id="student-name"
+                                    type="text"
+                                    formControlName="fullName">
+
+                                @if (
+                                    studentForm.controls.fullName.touched &&
+                                    studentForm.controls.fullName.invalid
+                                ) {
+
+                                    <small class="error">
+                                        Full name is required.
+                                    </small>
+
+                                }
+
+                            </div>
+
+                            <!-- Email -->
+
+                            <div class="form-group">
+
+                                <label for="student-email">
+                                    Email
+                                </label>
+
+                                <input
+                                    id="student-email"
+                                    type="email"
+                                    formControlName="email">
+
+                                @if (
+                                    studentForm.controls.email.touched &&
+                                    studentForm.controls.email.invalid
+                                ) {
+
+                                    <small class="error">
+                                        Enter a valid email address.
+                                    </small>
+
+                                }
+
+                            </div>
+
+                            <!-- Phone -->
+
+                            <div class="form-group">
+
+                                <label for="student-phone">
+                                    Phone Number
+                                </label>
+
+                                <input
+                                    id="student-phone"
+                                    type="tel"
+                                    formControlName="phone">
+
+                                @if (
+                                    studentForm.controls.phone.touched &&
+                                    studentForm.controls.phone.invalid
+                                ) {
+
+                                    <small class="error">
+                                        Phone number is required.
+                                    </small>
+
+                                }
+
+                            </div>
+
+                            <!-- Selected Center -->
+
+                            <div class="form-group">
+
+                                <label for="student-center">
+                                    Training Center
+                                </label>
+
+                                <input
+                                    id="student-center"
+                                    type="text"
+                                    [value]="center.name"
+                                    readonly>
+
+                            </div>
+
+                        </div>
+
+                        @if (formError) {
+
+                            <p class="error" role="alert">
+
+                                {{ formError }}
+
+                            </p>
+
+                        }
+
+                        <div class="form-actions">
+
+                            <button
+                                type="submit"
+                                class="btn primary-btn">
+
+                                Save Student
+
+                            </button>
+
+                            <button
+                                type="button"
+                                class="btn cancel-btn"
+                                (click)="closeForm()">
+
+                                Cancel
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            }
+
+            <!-- Student Table -->
+
+            <div class="table-card">
+
+                <h2>Students</h2>
+
+                <!-- Search -->
+
+                <input
+                    type="search"
+                    class="search-input"
+                    placeholder="Search students by name..."
+                    aria-label="Search students by name"
+                    #searchInput
+                    [value]="searchText"
+                    (input)="searchText = searchInput.value">
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>ID</th>
+
+                                <th>Full Name</th>
+
+                                <th>Email</th>
+
+                                <th>Phone Number</th>
+
+                                <th>Actions</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            @for (
+                                student of filteredStudents;
+                                track student.id
+                            ) {
+
+                                <tr>
+
+                                    <td>{{ student.id }}</td>
+
+                                    <td>{{ student.fullName }}</td>
+
+                                    <td>{{ student.email }}</td>
+
+                                    <td>{{ student.phone }}</td>
+
+                                    <td>
+
+                                        <div class="table-actions">
+
+                                            <button
+                                                type="button"
+                                                class="btn edit-btn"
+                                                (click)="editStudent(student)">
+
+                                                Edit
+
+                                            </button>
+
+                                            <button
+                                                type="button"
+                                                class="btn remove-btn"
+                                                (click)="removeStudent(student)">
+
+                                                Remove
+
+                                            </button>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+                            } @empty {
+
+                                <tr>
+
+                                    <td colspan="5">
+
+                                        @if (searchText.trim()) {
+
+                                            No students found.
+
+                                        } @else {
+
+                                            No students available
+                                            for this training center.
+
+                                        }
+
+                                    </td>
+
+                                </tr>
+
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        } @else {
+
+            <div class="empty-state">
+
+                <h2>No Training Center Selected</h2>
+
+                <p>
+                    Please select a training center
+                    to manage its students.
+                </p>
+
+            </div>
+
+        }
+
+    </section>
+
+</div>

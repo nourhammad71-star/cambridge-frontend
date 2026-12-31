@@ -1,0 +1,94 @@
+<aside class="center-sidebar">
+
+    <h2>Center Portal</h2>
+
+    <!-- Training Center Selector -->
+
+    <div class="center-selector">
+
+        <label for="selected-center">
+            Select Training Center
+        </label>
+
+        <select
+            id="selected-center"
+            [ngModel]="context.selectedCenterId()"
+            (ngModelChange)="selectCenter($event)">
+
+            <option [ngValue]="null">
+                Select a Center
+            </option>
+
+            @for (center of centers; track center.id) {
+
+                <option [ngValue]="center.id">
+                    {{ center.name }}
+                </option>
+
+            }
+
+        </select>
+
+        @if (context.selectedCenter(); as center) {
+
+            <div class="selected-center-info">
+
+                <p>{{ center.name }}</p>
+
+                <small>{{ center.location }}</small>
+
+                <span
+                    class="center-status"
+                    [class.active]="center.accreditationStatus === 'Active'"
+                    [class.inactive]="center.accreditationStatus === 'Inactive'">
+
+                    {{ center.accreditationStatus }}
+
+                </span>
+
+            </div>
+
+        } @else {
+
+            <p class="selection-message">
+                No training center selected.
+            </p>
+
+        }
+
+    </div>
+
+    <!-- Navigation -->
+
+    <nav class="center-links">
+
+        <a routerLink="/center"
+           routerLinkActive="active"
+           [routerLinkActiveOptions]="{ exact: true }">
+            Dashboard
+        </a>
+
+        <a routerLink="/center/students"
+           routerLinkActive="active">
+            Manage Students
+        </a>
+
+        <a routerLink="/center/courses"
+           routerLinkActive="active">
+            Manage Courses
+        </a>
+
+        <a routerLink="/center/trainers"
+           routerLinkActive="active">
+            Associated Trainers
+        </a>
+
+        <hr>
+
+        <a routerLink="/" class="public-link">
+            Public Website
+        </a>
+
+    </nav>
+
+</aside>

@@ -1,0 +1,176 @@
+<div class="center-layout">
+
+    <app-center-nav></app-center-nav>
+
+    <section class="dashboard-content">
+
+        <h1>Training Center Dashboard</h1>
+
+        <p class="welcome-text">
+            Welcome to the Cambridge Training Center Portal.
+        </p>
+
+        @if (selectedCenter(); as center) {
+
+            <!-- Center Information -->
+
+            <div class="center-info-card">
+
+                <h2>{{ center.name }}</h2>
+
+                <div class="info-grid">
+
+                    <div>
+                        <strong>Location</strong>
+                        <p>{{ center.location }}</p>
+                    </div>
+
+                    <div>
+                        <strong>Accreditation Status</strong>
+
+                        <p>
+                            <span
+                                class="status"
+                                [class.active]="center.accreditationStatus === 'Active'"
+                                [class.inactive]="center.accreditationStatus === 'Inactive'">
+
+                                {{ center.accreditationStatus }}
+
+                            </span>
+                        </p>
+
+                    </div>
+
+                    <div>
+                        <strong>Accreditation Date</strong>
+                        <p>{{ center.accreditationDate }}</p>
+                    </div>
+
+                    <div>
+                        <strong>Center ID</strong>
+                        <p>{{ center.id }}</p>
+                    </div>
+
+                    <div class="full-width">
+
+                        <strong>Description</strong>
+
+                        <p>{{ center.description }}</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Statistics -->
+
+            <h2 class="section-title">
+                Center Overview
+            </h2>
+
+            <div class="statistics-grid">
+
+                <article class="stat-card">
+
+    <h3>Total Students</h3>
+
+    <span class="stat-number">
+        {{ totalStudents() }}
+    </span>
+
+</article>
+             <article class="stat-card">
+
+    <h3>Total Courses</h3>
+
+    <span class="stat-number">
+        {{ totalCourses() }}
+    </span>
+
+</article>
+                <article class="stat-card">
+
+                    <h3>Associated Trainers</h3>
+
+                    <span class="stat-number">
+                        {{ totalTrainers() }}
+                    </span>
+
+                </article>
+
+            </div>
+
+            <!-- Quick Actions -->
+
+            <h2 class="section-title">
+                Quick Actions
+            </h2>
+
+            <div class="dashboard-cards">
+
+                <article class="dashboard-card">
+
+                    <h2>Manage Students</h2>
+
+                    <p>
+                        Manage students associated
+                        with your training center.
+                    </p>
+
+                    <a routerLink="/center/students" class="btn">
+                        Manage Students
+                    </a>
+
+                </article>
+
+                <article class="dashboard-card">
+
+                    <h2>Manage Courses</h2>
+
+                    <p>
+                        Manage training courses and
+                        their associated trainers.
+                    </p>
+
+                    <a routerLink="/center/courses" class="btn">
+                        Manage Courses
+                    </a>
+
+                </article>
+
+                <article class="dashboard-card">
+
+                    <h2>Associated Trainers</h2>
+
+                    <p>
+                        View trainers associated
+                        with your training center.
+                    </p>
+
+                    <a routerLink="/center/trainers" class="btn">
+                        View Trainers
+                    </a>
+
+                </article>
+
+            </div>
+
+        } @else {
+
+            <div class="empty-state">
+
+                <h2>No Training Center Selected</h2>
+
+                <p>
+                    Please select a training center
+                    from the sidebar to view its information.
+                </p>
+
+            </div>
+
+        }
+
+    </section>
+
+</div>

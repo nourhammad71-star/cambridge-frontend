@@ -1,0 +1,141 @@
+:host {
+    display: block;
+    width: 250px;
+    flex-shrink: 0;
+}
+
+.center-sidebar {
+    background-color: #142b49;
+    color: white;
+    min-height: 100%;
+    padding: 30px 20px;
+}
+
+.center-sidebar h2 {
+    color: white;
+    font-size: 24px;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.center-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.center-links a {
+    color: white;
+    text-decoration: none;
+    padding: 14px 15px;
+    border-radius: 6px;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.center-links a:hover,
+.center-links a.active {
+    background-color: #284563;
+    color: #e4b65c;
+}
+
+.center-links a.active {
+    border-left: 4px solid #e4b65c;
+}
+
+.center-links hr {
+    border: none;
+    border-top: 1px solid #496078;
+    margin: 15px 0;
+}
+
+.center-links .public-link {
+    color: #e4b65c;
+}
+
+@media (max-width: 768px) {
+
+    :host {
+        width: 100%;
+    }
+
+    .center-sidebar {
+        padding: 20px 15px;
+    }
+
+    .center-links a {
+        text-align: center;
+        font-size: 14px;
+    }
+
+}
+/* Center Selector */
+
+.center-selector {
+    margin-bottom: 30px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #496078;
+}
+
+.center-selector label {
+    display: block;
+    color: #e4b65c;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.center-selector select {
+    width: 100%;
+    padding: 12px 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background-color: white;
+    color: #142b49;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.selected-center-info {
+    background-color: #284563;
+    border-radius: 6px;
+    padding: 12px;
+    margin-top: 15px;
+}
+
+.selected-center-info p {
+    font-size: 14px;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 5px;
+}
+
+.selected-center-info small {
+    display: block;
+    color: #eaf0f7;
+    margin-bottom: 10px;
+}
+
+.center-status {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.center-status.active {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.center-status.inactive {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.selection-message {
+    color: #d5dce5;
+    font-size: 13px;
+    margin-top: 12px;
+}

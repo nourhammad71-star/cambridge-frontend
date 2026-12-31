@@ -34,23 +34,17 @@ jobs:
       - name: Build Angular
         run: npm run build -- --base-href /cambridge-frontend/
 
-      -             - name: Prepare Angular routes
+      -                   - name: Prepare Angular routes
         id: prepare
         run: |
           INDEX=$(find dist -path '*/browser/index.html' -print -quit)
           SITE=$(dirname "$INDEX")
           cp "$INDEX" "$SITE/404.html"
 
-          mkdir -p "$SITE/training-centers"
-          mkdir -p "$SITE/trainers"
-          mkdir -p "$SITE/admin/centers"
-          mkdir -p "$SITE/admin/trainers"
-
-          cp "$INDEX" "$SITE/training-centers/index.html"
-          cp "$INDEX" "$SITE/trainers/index.html"
-          cp "$INDEX" "$SITE/admin/index.html"
-          cp "$INDEX" "$SITE/admin/centers/index.html"
-          cp "$INDEX" "$SITE/admin/trainers/index.html"
+          for ROUTE in training-centers trainers admin admin/centers admin/trainers center center/students center/courses center/trainers; do
+            mkdir -p "$SITE/$ROUTE"
+            cp "$INDEX" "$SITE/$ROUTE/index.html"
+          done
 
           echo "path=$SITE" >> "$GITHUB_OUTPUT"
       - name: Configure Pages
