@@ -1,0 +1,189 @@
+.trainer-layout {
+  display: flex;
+  min-height: 75vh;
+  background-color: #f5f6fa;
+}
+
+.dashboard-content {
+  flex: 1;
+  min-width: 0;
+  padding: 40px;
+}
+
+h1 {
+  color: #142b49;
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+
+.intro {
+  color: #555;
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 35px;
+}
+
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.dashboard-card {
+  background: white;
+  padding: 25px;
+  border: 1px solid #ddd;
+  border-top: 5px solid #142b49;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  transition: 0.3s;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-5px);
+}
+
+.dashboard-card h2 {
+  color: #142b49;
+  margin-bottom: 20px;
+}
+
+.dashboard-card p {
+  color: #555;
+  line-height: 1.8;
+  margin-bottom: 25px;
+  flex: 1;
+}
+
+.dashboard-card a {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 14px 22px;
+  background-color: #142b49;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+.dashboard-card a:hover {
+  background-color: #e4b65c;
+  color: #142b49;
+}
+
+@media (max-width: 1100px) {
+  .dashboard-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .trainer-layout {
+    flex-direction: column;
+  }
+
+  .dashboard-content {
+    padding: 20px;
+  }
+
+  .dashboard-cards {
+    grid-template-columns: 1fr;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+}
+.trainer-information {
+  background: white;
+  padding: 30px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  border-top: 5px solid #142b49;
+  margin-bottom: 35px;
+}
+
+.trainer-information h2 {
+  color: #142b49;
+  margin-bottom: 25px;
+}
+
+.information-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.information-grid strong {
+  color: #142b49;
+}
+
+.information-grid p {
+  color: #555;
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+
+.section-title {
+  color: #142b49;
+  margin-bottom: 25px;
+}
+
+.stat-number {
+  font-size: 42px;
+  font-weight: bold;
+  color: #142b49;
+  margin: 15px 0 30px;
+}
+
+.status {
+  display: inline-block;
+  padding: 7px 15px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.active-status {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.inactive-status {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.empty-state {
+  background-color: white;
+  padding: 60px 25px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.empty-state h2 {
+  color: #142b49;
+  margin-bottom: 20px;
+}
+
+.empty-state p {
+  color: #555;
+  line-height: 1.8;
+}
+
+@media (max-width: 768px) {
+  .information-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .trainer-information {
+    padding: 20px;
+  }
+
+  .stat-number {
+    font-size: 32px;
+  }
+}

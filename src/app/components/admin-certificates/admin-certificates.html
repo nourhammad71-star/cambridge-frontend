@@ -1,0 +1,334 @@
+<div class="admin-layout">
+
+  <app-admin-nav></app-admin-nav>
+
+  <section class="page-content">
+
+    <h1>Certificate Management</h1>
+
+    <p class="intro">
+      Manage certificate requests and individual certificate statuses.
+    </p>
+
+    <!-- Certificate Requests -->
+
+    <div class="content-card">
+
+      <h2>Certificate Requests</h2>
+
+      @if (requests().length > 0) {
+
+        <div class="table-container">
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Request ID</th>
+                <th>Training Center</th>
+                <th>Course</th>
+                <th>Request Date</th>
+                <th>Certificate Count</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              @for (request of requests(); track request.id) {
+
+                <tr>
+
+                  <td>{{ request.id }}</td>
+
+                  <td>
+                    {{ getCenterName(request.trainingCenterId) }}
+                  </td>
+
+                  <td>
+                    {{ getCourseName(request.courseId) }}
+                  </td>
+
+                  <td>
+                    {{ request.requestedAt.slice(0, 10) }}
+                  </td>
+
+                  <td>
+                    {{ getCertificateCount(request.id) }}
+                  </td>
+
+                  <td>
+
+                    <button
+                      type="button"
+                      class="view-btn"
+                      (click)="openRequest(request.id)">
+
+                      View Certificates
+
+                    </button>
+
+                  </td>
+
+                </tr>
+
+              }
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      } @else {
+
+        <p class="empty-message">
+          No certificate requests available.
+        </p>
+
+      }
+
+    </div>
+
+    <!-- Individual Certificates -->
+
+    @if (selectedRequestId() !== null) {
+
+      <div class="content-card">
+
+        <div class="card-header">
+
+          <h2>
+            Certificates - Request #{{ selectedRequestId() }}
+          </h2>
+
+          <button
+            type="button"
+            class="close-btn"
+            (click)="closeRequest()">
+
+            Close
+
+          </button>
+
+        </div>
+
+        @if (successMessage) {
+
+          <div class="success-message">
+            {{ successMessage }}
+          </div>
+
+        }
+
+        @if (errorMessage) {
+
+          <div class="error-message">
+            {{ errorMessage }}
+          </div>
+
+        }
+
+        @if (certificates().length > 0) {
+
+          <div class="table-container">
+
+            <table>
+
+              <thead>
+                <tr>
+                  <th>Certificate ID</th>
+                  <th>Student Name</th>
+                  <th>Course</th>
+                  <th>Current Status</th>
+                  <th>Next Action</th>
+                  <th>History</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                @for (
+                  certificate of certificates();
+                  track certificate.id
+                ) {
+
+                  <tr>
+
+                    <td>{{ certificate.id }}</td>
+
+                    <td>
+                      {{ getStudentName(certificate.studentId) }}
+                    </td>
+
+                    <td>
+                      {{ getCourseName(certificate.courseId) }}
+                    </td>
+
+                    <td>
+
+                      <span
+                        class="status"
+                        [class.completed-status]="certificate.status === 'Completed'"
+                        [class.ready-status]="certificate.status === 'Ready for Collection'">
+
+                        {{ certificate.status }}
+
+                      </span>
+
+                    </td>
+
+                    <td>
+
+                      @if (getNextStatus(certificate.id); as nextStatus) {
+
+                        <button
+                          type="button"
+                          class="action-btn"
+                          (click)="advanceStatus(certificate.id)">
+
+                          Mark as {{ nextStatus }}
+
+                        </button>
+
+                      } @else if (
+                        certificate.status === 'Ready for Collection'
+                      ) {
+
+                        <span class="waiting-message">
+                          Waiting for Training Center
+                        </span>
+
+                      } @else if (
+                        certificate.status === 'Completed'
+                      ) {
+
+                        <span class="completed-message">
+                          Workflow Completed
+                        </span>
+
+                      } @else {
+
+                        <span class="waiting-message">
+                          No action available
+                        </span>
+
+                      }
+
+                    </td>
+                    <td>
+
+  <button
+    type="button"
+    class="view-btn"
+    (click)="viewHistory(certificate.id)">
+
+    View History
+
+  </button>
+
+</td>
+
+                  </tr>
+
+                }
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        } @else {
+
+          <p class="empty-message">
+
+            No certificates found for this request.
+
+          </p>
+
+        }
+
+      </div>
+
+    }
+    @if (selectedCertificateId() !== null) {
+
+  <div class="content-card">
+
+    <div class="card-header">
+
+      <h2>
+        Certificate #{{ selectedCertificateId() }} - Status History
+      </h2>
+
+      <button
+        type="button"
+        class="close-btn"
+        (click)="closeHistory()">
+
+        Close
+
+      </button>
+
+    </div>
+
+    @if (history().length > 0) {
+
+      <div class="table-container">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Actor Type</th>
+              <th>Previous Status</th>
+              <th>New Status</th>
+              <th>Changed At (UTC)</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            @for (item of history(); track item.id) {
+
+              <tr>
+
+                <td>{{ item.id }}</td>
+
+                <td>{{ item.actorType }}</td>
+
+                <td>{{ item.previousStatus }}</td>
+
+                <td>{{ item.newStatus }}</td>
+
+                <td>
+                  {{ item.changedAt.replace('T', ' ').slice(0, 19) }}
+                </td>
+
+              </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    } @else {
+
+      <p class="empty-message">
+        No status changes recorded for this certificate.
+      </p>
+
+    }
+
+  </div>
+
+}
+
+  </section>
+
+</div>

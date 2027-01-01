@@ -1,0 +1,172 @@
+<div class="admin-layout">
+
+  <app-admin-nav></app-admin-nav>
+
+  <section class="page-content">
+
+    <h1>Points Configuration</h1>
+
+    <p class="intro">
+      Configure certificate and training hour weights.
+    </p>
+
+    <div class="content-card">
+
+      <h2>Accreditation Points Settings</h2>
+
+      <form
+        [formGroup]="pointsForm"
+        (ngSubmit)="saveConfiguration()">
+
+        <div class="form-group">
+
+          <label for="certificateWeight">
+            Certificate Weight
+          </label>
+
+          <input
+            id="certificateWeight"
+            type="number"
+            min="0"
+            step="any"
+            formControlName="certificateWeight">
+
+          @if (
+            pointsForm.controls.certificateWeight.touched &&
+            pointsForm.controls.certificateWeight.invalid
+          ) {
+
+            <p class="validation-error">
+              Enter a valid nonnegative certificate weight.
+            </p>
+
+          }
+
+        </div>
+
+        <div class="form-group">
+
+          <label for="hourWeight">
+            Training Hour Weight
+          </label>
+
+          <input
+            id="hourWeight"
+            type="number"
+            min="0"
+            step="any"
+            formControlName="hourWeight">
+
+          @if (
+            pointsForm.controls.hourWeight.touched &&
+            pointsForm.controls.hourWeight.invalid
+          ) {
+
+            <p class="validation-error">
+              Enter a valid nonnegative hour weight.
+            </p>
+
+          }
+
+        </div>
+
+        <button type="submit" class="save-btn">
+
+          Save Configuration
+
+        </button>
+
+        @if (successMessage) {
+
+          <div class="success-message">
+            {{ successMessage }}
+          </div>
+
+        }
+
+        @if (errorMessage) {
+
+          <div class="error-message">
+            {{ errorMessage }}
+          </div>
+
+        }
+
+      </form>
+
+    </div>
+
+    <!-- Calculation Example -->
+
+    <div class="content-card">
+
+      <h2>Points Calculation Example</h2>
+
+      <div class="formula">
+
+        Points = (Certificate Count × Certificate Weight)
+        + (Training Hours × Hour Weight)
+
+      </div>
+
+      <div class="summary-grid">
+
+        <div class="summary-item">
+
+          <h3>Certificate Count</h3>
+
+          <p>{{ exampleCertificateCount }}</p>
+
+        </div>
+
+        <div class="summary-item">
+
+          <h3>Training Hours</h3>
+
+          <p>{{ exampleTrainingHours }}</p>
+
+        </div>
+
+        <div class="summary-item">
+
+          <h3>Certificate Weight</h3>
+
+          <p>{{ configuration().certificateWeight }}</p>
+
+        </div>
+
+        <div class="summary-item">
+
+          <h3>Hour Weight</h3>
+
+          <p>{{ configuration().hourWeight }}</p>
+
+        </div>
+
+      </div>
+
+      <div class="calculation">
+
+        ({{ exampleCertificateCount }}
+        × {{ configuration().certificateWeight }})
+        +
+        ({{ exampleTrainingHours }}
+        × {{ configuration().hourWeight }})
+
+        = {{ examplePoints() }}
+
+      </div>
+
+      <div class="total-points">
+
+        <h3>Total Accreditation Points</h3>
+
+        <p>{{ examplePoints() }}</p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>

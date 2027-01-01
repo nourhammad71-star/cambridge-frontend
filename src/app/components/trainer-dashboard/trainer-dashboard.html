@@ -1,0 +1,125 @@
+<div class="trainer-layout">
+
+  <app-trainer-nav></app-trainer-nav>
+
+  <section class="dashboard-content">
+
+    <h1>Trainer Dashboard</h1>
+
+    <p class="intro">
+      Welcome to the Cambridge Trainer Portal.
+    </p>
+
+    @if (selectedTrainer(); as trainer) {
+
+      <div class="trainer-information">
+
+        <h2>Trainer Information</h2>
+
+        <div class="information-grid">
+
+          <div>
+            <strong>Trainer Name</strong>
+            <p>{{ trainer.name }}</p>
+          </div>
+
+          <div>
+            <strong>Specialization</strong>
+            <p>{{ trainer.specialization }}</p>
+          </div>
+
+          <div>
+            <strong>Training Center</strong>
+            <p>{{ centerName() }}</p>
+          </div>
+
+          <div>
+            <strong>Accreditation Status</strong>
+
+            <p>
+              <span
+                class="status"
+                [class.active-status]="trainer.accreditationStatus === 'Active'"
+                [class.inactive-status]="trainer.accreditationStatus === 'Inactive'">
+
+                {{ trainer.accreditationStatus }}
+
+              </span>
+            </p>
+          </div>
+
+          <div>
+            <strong>Accreditation Date</strong>
+            <p>{{ trainer.accreditationDate }}</p>
+          </div>
+
+        </div>
+
+      </div>
+
+      <h2 class="section-title">Trainer Statistics</h2>
+
+      <div class="dashboard-cards">
+
+        <div class="dashboard-card">
+
+          <h2>Total Courses</h2>
+
+          <div class="stat-number">
+            {{ totalCourses() }}
+          </div>
+
+          <a routerLink="/trainer/courses">
+            View Courses
+          </a>
+
+        </div>
+
+        <div class="dashboard-card">
+
+          <h2>Total Students</h2>
+
+         <div class="stat-number">
+  {{ totalStudents() }}
+</div>
+
+          <a routerLink="/trainer/students">
+            View Students
+          </a>
+
+        </div>
+
+        <div class="dashboard-card">
+
+          <h2>Total Certificates</h2>
+
+          <div class="stat-number">
+  {{ totalCertificates() }}
+</div>
+
+          <a routerLink="/trainer/certificates">
+            View Certificates
+          </a>
+
+        </div>
+
+      </div>
+
+    } @else {
+
+      <div class="empty-state">
+
+        <h2>No Trainer Selected</h2>
+
+        <p>
+          Please select a trainer from the sidebar
+          to view their information.
+        </p>
+
+      </div>
+
+    }
+
+  </section>
+
+</div>

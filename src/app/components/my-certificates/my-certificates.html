@@ -1,0 +1,98 @@
+<div class="trainer-layout">
+
+  <app-trainer-nav></app-trainer-nav>
+
+  <section class="page-content">
+
+    <h1>My Certificates</h1>
+
+    <p class="intro">
+      View certificates related to your assigned training courses.
+    </p>
+
+    @if (context.selectedTrainer(); as trainer) {
+
+      <div class="content-card">
+
+        <h2>Course Certificates - {{ trainer.name }}</h2>
+
+        @if (certificates().length > 0) {
+
+          <div class="table-container">
+
+            <table>
+
+              <thead>
+                <tr>
+                  <th>Certificate ID</th>
+                  <th>Request ID</th>
+                  <th>Student Name</th>
+                  <th>Course Title</th>
+                  <th>Status</th>
+                  <th>Created Date</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                @for (certificate of certificates(); track certificate.id) {
+
+                  <tr>
+
+                    <td>{{ certificate.id }}</td>
+
+                    <td>{{ certificate.requestId }}</td>
+
+                    <td>
+                      {{ getStudentName(certificate.studentId) }}
+                    </td>
+
+                    <td>
+                      {{ getCourseName(certificate.courseId) }}
+                    </td>
+
+                    <td>
+                      <span class="status">
+                        {{ certificate.status }}
+                      </span>
+                    </td>
+
+                    <td>
+                      {{ certificate.createdAt.slice(0, 10) }}
+                    </td>
+
+                  </tr>
+
+                }
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        } @else {
+
+          <p class="empty-message">
+            No certificates related to this trainer.
+          </p>
+
+        }
+
+      </div>
+
+    } @else {
+
+      <div class="content-card empty-message">
+
+        <h2>No Trainer Selected</h2>
+
+        <p>Please select a trainer from the sidebar.</p>
+
+      </div>
+
+    }
+
+  </section>
+
+</div>

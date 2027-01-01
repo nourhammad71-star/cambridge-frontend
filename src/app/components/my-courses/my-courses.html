@@ -1,0 +1,81 @@
+<div class="trainer-layout">
+
+  <app-trainer-nav></app-trainer-nav>
+
+  <section class="page-content">
+
+    <h1>My Courses</h1>
+
+    <p class="intro">
+      View the training courses assigned to you.
+    </p>
+
+    @if (context.selectedTrainer(); as trainer) {
+
+      <div class="content-card">
+
+        <h2>Assigned Courses - {{ trainer.name }}</h2>
+
+        @if (courses().length > 0) {
+
+          <div class="table-container">
+
+            <table>
+
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Course Title</th>
+                  <th>Description</th>
+                  <th>Training Hours</th>
+                  <th>Start Date</th>
+                  <th>End Date</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                @for (course of courses(); track course.id) {
+
+                  <tr>
+                    <td>{{ course.id }}</td>
+                    <td>{{ course.title }}</td>
+                    <td>{{ course.description }}</td>
+                    <td>{{ course.trainingHours }}</td>
+                    <td>{{ course.startDate }}</td>
+                    <td>{{ course.endDate }}</td>
+                  </tr>
+
+                }
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        } @else {
+
+          <p class="empty-message">
+            No courses assigned to this trainer.
+          </p>
+
+        }
+
+      </div>
+
+    } @else {
+
+      <div class="content-card empty-message">
+
+        <h2>No Trainer Selected</h2>
+
+        <p>Please select a trainer from the sidebar.</p>
+
+      </div>
+
+    }
+
+  </section>
+
+</div>

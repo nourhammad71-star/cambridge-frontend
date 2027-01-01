@@ -1,10 +1,6 @@
-import {
-  Injectable,
-  signal,
-  computed,
-  inject
-} from '@angular/core';
+import { Injectable, inject, computed } from '@angular/core';
 
+import { AuthService } from './auth.service';
 import { TrainingCenterService } from './training-center.service';
 
 @Injectable({
@@ -12,51 +8,39 @@ import { TrainingCenterService } from './training-center.service';
 })
 export class CenterContextService {
 
+  private authService = inject(AuthService);
+
   private centerService = inject(TrainingCenterService);
-
-  private selectedId = signal<number | null>(null);
-
-  readonly selectedCenterId = this.selectedId.asReadonly();
 
   readonly selectedCenter = computed(() => {
 
-    const id = this.selectedCenterId();
+    const user = this.authService.currentUser();
 
-    return id === null
-      ? undefined
-      : this.centerService.getCenterById(id);
+    if (
+      !user ||
+      user.role !== 'TrainingCenter' ||
+      user.trainingCenterId === undefined
+    ) {
+
+      return null;
+
+    }
+
+    return this.centerService.getCenterById(
+      user.trainingCenterId
+    ) ?? null;
 
   });
 
-  // Select an existing training center
+  readonly selectedCenterId = computed(() => {
+
+    return this.selectedCenter()?.id ?? null;
+
+  });
 
   selectCenter(id: number | null): boolean {
 
-    if (id === null) {
-
-      this.selectedId.set(null);
-
-      return true;
-
-    }
-
-    if (!this.centerService.getCenterById(id)) {
-
-      return false;
-
-    }
-
-    this.selectedId.set(id);
-
-    return true;
-
-  }
-
-  // Clear selection
-
-  clearSelection(): void {
-
-    this.selectedId.set(null);
+    return id === this.selectedCenterId();
 
   }
 

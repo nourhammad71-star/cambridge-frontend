@@ -1,40 +1,59 @@
-<header class="header">
+<header class="navbar">
 
-    <nav class="navbar">
+  <a routerLink="/" class="logo">
+    Cambridge
+  </a>
 
-        <a routerLink="/" class="logo">
-            Cambridge
-        </a>
+  <nav class="nav-links">
 
-        <ul class="nav-links">
+    <a routerLink="/"
+       routerLinkActive="active"
+       [routerLinkActiveOptions]="{ exact: true }">
+      Home
+    </a>
 
-            <li>
-                <a
-                    routerLink="/"
-                    routerLinkActive="active"
-                    [routerLinkActiveOptions]="{ exact: true }">
-                    Home
-                </a>
-            </li>
+    <a routerLink="/training-centers"
+       routerLinkActive="active">
+      Training Centers
+    </a>
 
-            <li>
-                <a
-                    routerLink="/training-centers"
-                    routerLinkActive="active">
-                    Training Centers
-                </a>
-            </li>
+    <a routerLink="/trainers"
+       routerLinkActive="active">
+      Trainers
+    </a>
 
-            <li>
-                <a
-                    routerLink="/trainers"
-                    routerLinkActive="active">
-                    Trainers
-                </a>
-            </li>
+    @if (auth.currentUser(); as user) {
 
-        </ul>
+      <a [routerLink]="auth.dashboardRoute()"
+         routerLinkActive="active">
+        Dashboard
+      </a>
 
-    </nav>
+      <span class="user-info">
+        {{ user.username }} ({{ user.role }})
+      </span>
+
+      <button
+        type="button"
+        class="logout-btn"
+        (click)="logout()">
+        Logout
+      </button>
+
+    } @else {
+
+      <a routerLink="/login"
+         routerLinkActive="active">
+        Sign In
+      </a>
+
+      <a routerLink="/register"
+         class="signup-btn">
+        Sign Up
+      </a>
+
+    }
+
+  </nav>
 
 </header>

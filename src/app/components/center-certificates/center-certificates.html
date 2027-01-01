@@ -1,0 +1,297 @@
+<div class="center-layout">
+
+  <app-center-nav></app-center-nav>
+
+  <section class="page-content">
+
+    <h1>Certificate Requests</h1>
+
+    <p class="intro">
+      Submit and manage certificate requests for your students.
+    </p>
+
+    @if (context.selectedCenter(); as center) {
+
+      <div class="content-card">
+
+        <h2>New Certificate Request</h2>
+
+        <p>Training Center: {{ center.name }}</p>
+
+        <form
+          [formGroup]="requestForm"
+          (ngSubmit)="submitRequest()">
+
+          <div class="form-group">
+
+            <label for="course">Select Course</label>
+
+            <select id="course" formControlName="courseId">
+
+              <option [ngValue]="null">Select a Course</option>
+
+              @for (course of courses(); track course.id) {
+
+                <option [ngValue]="course.id">
+                  {{ course.title }}
+                </option>
+
+              }
+
+            </select>
+
+            @if (
+              requestForm.controls.courseId.touched &&
+              requestForm.controls.courseId.invalid
+            ) {
+
+              <p class="validation-error">
+                Please select a course.
+              </p>
+
+            }
+
+          </div>
+
+          <div class="form-group">
+
+            <label for="students">Select Students</label>
+
+            <p class="help-text">
+              Hold Ctrl to select multiple students.
+            </p>
+
+            <select
+              id="students"
+              formControlName="studentIds"
+              multiple
+              size="6">
+
+              @for (student of students(); track student.id) {
+
+                <option [ngValue]="student.id">
+                  {{ student.fullName }}
+                </option>
+
+              }
+
+            </select>
+
+            <p class="selected-count">
+              Selected Students:
+              {{ requestForm.controls.studentIds.value.length }}
+            </p>
+
+            @if (
+              requestForm.controls.studentIds.touched &&
+              requestForm.controls.studentIds.invalid
+            ) {
+
+              <p class="validation-error">
+                Please select at least one student.
+              </p>
+
+            }
+
+          </div>
+
+          <button
+            type="submit"
+            class="submit-btn"
+            [disabled]="courses().length === 0 || students().length === 0">
+
+            Submit Certificate Request
+
+          </button>
+
+          @if (successMessage) {
+
+            <div class="success-message">
+              {{ successMessage }}
+            </div>
+
+          }
+
+          @if (errorMessage) {
+
+            <div class="error-message">
+              {{ errorMessage }}
+            </div>
+
+          }
+
+        </form>
+
+      </div>
+
+      <!-- Certificate Requests -->
+
+      <div class="content-card">
+
+        <h2>Certificate Requests</h2>
+
+        @if (requests().length > 0) {
+
+          <div class="table-container">
+
+            <table>
+
+              <thead>
+                <tr>
+                  <th>Request ID</th>
+                  <th>Course</th>
+                  <th>Total Students</th>
+                  <th>Requested Date</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                @for (request of requests(); track request.id) {
+
+                  <tr>
+
+                    <td>{{ request.id }}</td>
+
+                    <td>{{ getCourseName(request.courseId) }}</td>
+
+                    <td>{{ request.studentIds.length }}</td>
+
+                    <td>{{ request.requestedAt.slice(0, 10) }}</td>
+
+                  </tr>
+
+                }
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        } @else {
+
+          <p class="empty-message">
+            No certificate requests available.
+          </p>
+
+        }
+
+      </div>
+
+      <!-- Individual Certificates -->
+
+      <div class="content-card">
+
+        <h2>Generated Certificates</h2>
+
+        @if (certificates().length > 0) {
+
+          <div class="table-container">
+
+            <table>
+
+              <thead>
+                <tr>
+                  <th>Certificate ID</th>
+                  <th>Request ID</th>
+                  <th>Student Name</th>
+                  <th>Course</th>
+                  <th>Status</th>
+                  <th>Created Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                @for (
+                  certificate of certificates();
+                  track certificate.id
+                ) {
+
+                  <tr>
+
+                    <td>{{ certificate.id }}</td>
+
+                    <td>{{ certificate.requestId }}</td>
+
+                    <td>
+                      {{ getStudentName(certificate.studentId) }}
+                    </td>
+
+                    <td>
+                      {{ getCourseName(certificate.courseId) }}
+                    </td>
+
+                    <td>
+
+                      <span class="status">
+                        {{ certificate.status }}
+                      </span>
+
+                    </td>
+
+                    <td>
+                      {{ certificate.createdAt.slice(0, 10) }}
+                    </td>
+                    <td>
+
+  @if (certificate.status === 'Ready for Collection') {
+
+    <button
+      type="button"
+      class="collect-btn"
+      (click)="confirmCollection(certificate.id)">
+
+      Confirm Collection
+
+    </button>
+
+  } @else {
+
+    <span class="no-action">
+      No action available
+    </span>
+
+  }
+
+</td>
+
+                  </tr>
+
+                }
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        } @else {
+
+          <p class="empty-message">
+            No certificates available.
+          </p>
+
+        }
+
+      </div>
+
+    } @else {
+
+      <div class="content-card empty-message">
+
+        <h2>No Training Center Selected</h2>
+
+        <p>
+          Please select a training center from the sidebar.
+        </p>
+
+      </div>
+
+    }
+
+  </section>
+
+</div>

@@ -1,0 +1,50 @@
+<aside class="sidebar">
+
+  <h2>Trainer Portal</h2>
+
+  @if (context.selectedTrainer(); as trainer) {
+
+    <div class="account-info">
+
+      <p>Trainer</p>
+
+      <strong>{{ trainer.name }}</strong>
+
+    </div>
+
+  }
+
+  <hr>
+
+  <nav>
+
+    <a routerLink="/trainer"
+       routerLinkActive="active"
+       [routerLinkActiveOptions]="{ exact: true }">
+      Dashboard
+    </a>
+
+    <a routerLink="/trainer/courses"
+       routerLinkActive="active">
+      My Courses
+    </a>
+
+    <a routerLink="/trainer/students"
+       routerLinkActive="active">
+      My Students
+    </a>
+
+    <a routerLink="/trainer/certificates"
+       routerLinkActive="active">
+      My Certificates
+    </a>
+
+    <hr>
+
+    <a routerLink="/" class="public-link">
+      Public Website
+    </a>
+
+  </nav>
+
+</aside>

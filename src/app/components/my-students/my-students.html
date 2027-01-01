@@ -1,0 +1,77 @@
+<div class="trainer-layout">
+
+  <app-trainer-nav></app-trainer-nav>
+
+  <section class="page-content">
+
+    <h1>My Students</h1>
+
+    <p class="intro">
+      View students related to your assigned training courses.
+    </p>
+
+    @if (context.selectedTrainer(); as trainer) {
+
+      <div class="content-card">
+
+        <h2>Related Students - {{ trainer.name }}</h2>
+
+        @if (students().length > 0) {
+
+          <div class="table-container">
+
+            <table>
+
+              <thead>
+                <tr>
+                  <th>Student ID</th>
+                  <th>Full Name</th>
+                  <th>Email</th>
+                  <th>Phone Number</th>
+                </tr>
+              </thead>
+
+              <tbody>
+
+                @for (student of students(); track student.id) {
+
+                  <tr>
+                    <td>{{ student.id }}</td>
+                    <td>{{ student.fullName }}</td>
+                    <td>{{ student.email }}</td>
+                    <td>{{ student.phone }}</td>
+                  </tr>
+
+                }
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        } @else {
+
+          <p class="empty-message">
+            No students related to this trainer.
+          </p>
+
+        }
+
+      </div>
+
+    } @else {
+
+      <div class="content-card empty-message">
+
+        <h2>No Trainer Selected</h2>
+
+        <p>Please select a trainer from the sidebar.</p>
+
+      </div>
+
+    }
+
+  </section>
+
+</div>
